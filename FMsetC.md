@@ -56,7 +56,11 @@ For natural number squaring we observe the following.
 - For a multiset `A` such that `(seq 0 n) ++ A ≡ (repeat 0 n) ++ (map h A)` we necessarily have 
 `length A + length A = n * n - n`.
 
+## Relationship with AC1h unification
 
+_AC1h unification_ is term unification modulo associativity (A), commutativity (C) of a binary symbol `+` having `0` as the identity element (1), and a homomorphism `h` such that `h (t + u) = h(t) + h(u)` and `h(0) = 0`.
+Finite multisets satisfy (A), (C), and (1), when considered as multiset sums of their elements with the empty multiset as identity.
+Therefore, finite multiset constraint solvability, including `h` that is interpreted as homomorphic wrt. multiset sum, is an equivalent presentation of AC1h unification.
 
 ## References
 [1] Paliath Narendran: Solving Linear Equations over Polynomial Semirings.
