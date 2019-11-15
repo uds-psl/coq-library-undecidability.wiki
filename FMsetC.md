@@ -30,11 +30,9 @@ where `≡` denotes equality up to permutation (multiset equality).
 An instance of finite multiset constraint solvability is a list of constraints.
 
 ## Decision problem (mechanized as `FMsetC_SAT`)
-Given a list `L` constraints, is there a valuation that satisfies each constraint in `L`?
+Given a list `L` of constraints, is there a valuation that satisfies each constraint in `L`?
 
 ## Reduction
-The definitions below are mechanized in [`Problems/FMsetC.v`](../blob/master/theories/Problems/FMsetC.v).
-
 Undecidability of finite multiset constraint solvability is obtained by reduction from
 uniform Diophantine constraint solvability (`H10UC_SAT` in [`Problems/H10UC.v`](../blob/master/theories/Problems/H10UC.v)).
 The reduction is mechanized in [`Reductions/H10UC_to_FMsetC.v`](../blob/master/theories/Reductions/H10UC_to_FMsetC.v) as
