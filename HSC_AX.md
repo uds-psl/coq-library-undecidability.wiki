@@ -4,7 +4,7 @@ This problem was posed by Tarski in 1946 and first studied by Linial and Post [1
 Recent results include a strengthened formulation by Bokov [2] and Dudenhefner [3].
 
 ## Preliminaries
-The definitions below are mechanized in [`Problems/LPB.v`](../blob/master/theories/Problems/LPB.v).
+The definitions below are mechanized in [`Problems/HSC.v`](../blob/master/theories/Problems/HSC.v).
 
 _Formulas_ `s`, `t` are defined as `s, t ∈ 𝔽 ::= a | s → t`,
 where `a ∈ 𝔸` ranges over _atoms_. 
@@ -20,23 +20,23 @@ A formula `t` is _derivable_ from `Γ` in a Hilbert-style calculus, if
 
 The above is mechanized as the inductive predicate `hsc (Gamma: list formula) : formula -> Prop`.
 
-## Problem instance (mechanized as `LPB_PROBLEM`)
+## Problem instance (mechanized as `HSC_AX_PROBLEM`)
 An instance of recognizing axiomatizations of Hilbert-style calculi is a list `[s₁, …,sₙ]` of formulas such that
 `sᵢ` is derivable from `[a → (b → a)]` for `i = 1 … n`.
 
-## Decision problem (mechanized as `LPB`)
+## Decision problem (mechanized as `HSC_AX`)
 Given a problem instance `Γ`, is the formula `a → (b → a)` derivable from `Γ`?
 
 ## Reduction
 Undecidability of recognizing axiomatizations of in Hilbert-style calculi is obtained by reduction from
 binary modified Post correspondence problem (`BMPCP` in [`Problems/PCP.v`](../blob/master/theories/Problems/PCP.v)).
-The reduction is mechanized in [`Reductions/BMPCP_to_LPB.v`](../blob/master/theories/Reductions/BMPCP_to_LPB.v) as
+The reduction is mechanized in [`Reductions/BMPCP_to_HSC.v`](../blob/master/theories/Reductions/BMPCP_to_HSC.v) as
 ```coq
-Theorem BMPCP_to_LPB : BMPCP ⪯ LPB.
+Theorem BMPCP_to_HSC_AX : BMPCP ⪯ HSC_AX.
 ```
 and
 ```coq
-Theorem LPB_undec : Halt ⪯ LPB.
+Theorem HSC_AX_undec : Halt ⪯ HSC_AX.
 ```
 
 ### Key ideas [3]
@@ -62,10 +62,18 @@ Ultimately, the formula `'(a, a)` finishes the derivation equating the first wit
 The main instrument to restrict the shape of derivations is the formula `• → • → •` appearing as the first argument of `'(s, t)`. If there is a derivation of an instance of `• → • → •`, then there is a _minimal_ derivation of an instance of `'(• + v, • + w)` with no nested derivation of a (possibly different) instance of `• → • → •`.
 Therefore, such a minimal derivation, for example, can use the formula `'(a, a)` only at leaf positions.
 
-### Remarks
+### Mechanization remarks
 The previous mechanization [3] (1700 lines of code) uses the Lean proof assistant and relies on classical reasoning.
 In particular, minimal derivations are introduced via excluded middle.
 The present mechanization (600 lines of code) uses a constructive, mutually inductive argument that combines proof minimization with proof reconstruction.
+
+### Related problems
+Surprisingly, the construction fails when `a → (b → a)` replaced by `a → (b → b)` because recognizing axiomatizations of `a → (b → b)` is decidable in polynomial time [3].
+
+A fortiori, provability in Hilbert-style calculi, i. e. given an environment `Γ` and a formula `s`, is `s` derivable from `Γ`?, is undecidable.
+Notably, `Theorem HSC_AX_undec` is restricted to a family of sub-intuitionistic environments and the fixed formula `a → (b → a)`.
+
+Complementarily, there exists an environment `Γ` for which provability is undecidable ([[HSC_PRV]]).
 
 ## References
 [1] Samuel Linial and Emil L. Post: Recursive unsolvability of the deducibility, Tarski’s
