@@ -3,16 +3,16 @@
 ## Preliminaries
 The definitions below are mechanized in [`Problems/LPolyNC.v`](../blob/master/theories/Problems/LPolyNC.v).
 
-_Polynomials_ `ℙ[ℕ](X)` over natural numbers with indeterminate `X` are ranged over by `p` and are mechanized as `list nat` (list of coefficients, possibly with trailing zeroes).
+_Polynomials_ `ℙ[ℕ](X)` over natural numbers with indeterminate `X` are mechanized as `list nat` (list of coefficients, possibly with trailing zeroes).
 
-A _constraint_ has the shape either `x ≐ 1`, `x ≐ y + z`, or `x ≐ p ⋅ y`, where `x ∈ 𝕍` ranges over multiset _variables_.
+A _constraint_ has the shape either `x ≐ 1`, `x ≐ y + z`, or `x ≐ X ⋅ y`, where `x ∈ 𝕍` ranges over multiset _variables_.
 
 Constraints are mechanized as `polyc`, where `𝕍` is mechanized as `nat`.
 
 A _valuation_ `φ : 𝕍 → ℙ[ℕ](X)` _satisfies_ a constraint `c` if either
 * `c` is `x ≐ 1` and `φ(x) ≃ 1 ⋅ X⁰`
 * `c` is `x ≐ y + z` and `φ(x) ≃ φ(y) + φ(z)`
-* `c` is `x ≐ p ⋅ y` and `φ(x) ≃ p ⋅ φ(y)`
+* `c` is `x ≐ X ⋅ y` and `φ(x) ≃ (1 ⋅ X¹) ⋅ φ(y)`
 
 where `≃` denotes polynomial equality, mechanized as list equality up to trailing zeroes.
 The above is mechanized as `polyc_sem`, where `≃` is mechanized as `poly_eq`.
@@ -43,7 +43,7 @@ Therefore, we can use finite multiset constraint solvability, which is form of A
 ## Relationship elementary Diophantine constraints solvability
 There are two key differences between elementary Diophantine constraints and linear polynomial (over natural numbers) constraints.
 First, the underlying semirings are `ℕ` and `ℙ[ℕ](X)`, respectively.
-Second, elementary Diophantine constraints require non-linear multiplication constraints, i.e. `x ≐ y ⋅ z`, as opposed to `x ≐ p ⋅ y`.
+Second, elementary Diophantine constraints require non-linear multiplication constraints, i.e. `x ≐ y ⋅ z`, as opposed to `x ≐ X ⋅ y`, where the polynomial `X` is constant.
 
 Linear elementary Diophantine constraint solvability is decidable (related to integer linear programming).
 Interestingly, elementary Diophantine constraint solvability over integers is undecidable, whereas linear polynomial (over integers) constraint solvability is decidable.
