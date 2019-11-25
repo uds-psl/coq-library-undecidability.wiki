@@ -6,25 +6,17 @@ The definitions below are mechanized in [`Problems/FMsetC.v`](../blob/master/the
 _Elements_ `e` are defined as `e ∈ 𝔼 ::= 0 | h (e)`.
 `𝔼` is mechanized as `nat`.
 
-_Terms_ `t`, `u` are defined as `t, u ::= zero | t ⊍ u | h (t) | x`, 
-where `x ∈ 𝕍` ranges over multiset _variables_.
-Terms are mechanized as `mset_term`, where `𝕍` is mechanized as `nat`.
+A _constraint_ has the shape either `x ≐ [0]`, `x ≐ y ⊍ z`, or `x ≐ h (y)`, where `x ∈ 𝕍` ranges over multiset _variables_.
 
-A _constraint_ has the shape `t ≐ u`.
-Constraints are mechanized as `mset_term * mset_term`.
+Constraints are mechanized as `msetc`, where `𝕍` is mechanized as `nat`.
 
-A _valuation_ `φ : 𝕍 → list 𝔼` is lifted to terms by
-```
-φ (zero) = []
-φ (t ⊍ u) = φ (t) ++ φ (u)
-φ (h (t)) = [h (e₁), …, h (eₙ)] if φ (t) = [e₁, …, eₙ]
-```
-where `++` denotes list concatenation.
-The above is mechanized as `mset_sem`.
+A _valuation_ `φ : 𝕍 → list 𝔼` _satisfies_ a constraint `c` if either
+* `c` is `x ≐ [0]` and `φ(x) ≡ [0]`
+* `c` is `x ≐ y ⊍ z` and `φ(x) ≡ φ(y) ++ φ(z)`
+* `c` is `x ≐ h (y)` and `φ(x) ≡ map h φ(y)`
 
-The valuation `φ` _satisfies_ `t ≐ u` if `φ (t) ≡ φ (u)`,
 where `≡` denotes equality up to permutation (multiset equality).
-`≡` is mechanized as `mset_eq`.
+The above is mechanized as `msetc_sem`, where `≡` is mechanized as `mset_eq`.
 
 ## Problem instance (mechanized as `FMsetC_PROBLEM`)
 An instance of finite multiset constraint solvability is a list of constraints.
