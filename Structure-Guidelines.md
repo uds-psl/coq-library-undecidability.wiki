@@ -41,3 +41,6 @@ In the above
 * **Opt-in notations:** Notations (also coercions, typeclasses, hints) should not be exposed at the top level of specification. A good practice (cf. Coq `List` containing `ListNotations`) is to encapsulate notations (also coercions, typeclasses, hints) in a `Module`.
 * **Fast Interfaces:** Whenever using `Section` for code structure, also use `Set Default Proof Using "Type".` to ensure fast interface file ([`vos`](https://coq.inria.fr/refman/practical-tools/coq-commands.html#compiled-interfaces-produced-using-vos)) compilation. Avoid too many `Let` definitions in a `Section` for compact interfaces.
 + **Structured Proofs:** Use `Set Default Goal Selector "!".` to ensure precise goal selection and improve maintainability.
++ **Limited Dependencies:** If not truly necessary, avoid external dependencies. For example, `Equations` is oftentimes convenient, but it may burden maintainability.
++ **Principled Naming:** Avoid referring to automatically generated names (e.g. from `inversion`). Such names sometimes do change between Coq versions and break code. A good guideline is compatibility with `Set Mangle Names.`.
++ **No Anti-Patterns:** Avoid [Anti-patterns](https://github.com/coq/coq/wiki/Anti-patterns).
