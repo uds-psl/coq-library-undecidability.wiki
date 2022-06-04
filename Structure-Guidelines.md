@@ -31,6 +31,7 @@ In the above
      * `HaltTM_1_chain_Problem.v` should not used in other arguments (it should be a compilation leaf)
      * `HaltTM_1_chain_Problem.v` should be used for presentations, publications, code review, etc.
 * `Util`, `Misc`, `Shared`, etc. contain auxiliary lemmas used for proofs in `ProblemClass` to keep the top-level of `ProblemClass` clean
+* Intermediate files should not depend on `ProblemFamily_undec.v` files (otherwise, this could pollute the overall context)
 
 # Design principles
 
