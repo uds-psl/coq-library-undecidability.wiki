@@ -39,7 +39,7 @@ In the above
 * **Specification surveyability:** `ProblemFamily.v` is intended to be surveyed by mathematicians with little effort. This should not be obstructed by ltac hacks, interspersed lemmas, dependencies, etc.
 * **Result surveyability:** `ProblemFamily_undec.v` is intended to be surveyed by mathematicians with little effort. Same design guidelines as for `ProblemFamily.v` apply. This is also true for `HaltTM_1_chain_Problem.v`.
 * **Name uniformity:** Names of important files and theorems should be easy to guess. For example, a file showing `HaltTM 1 ⪯ Problem` should neither be called `Halt_Prob.v`, `HALTTM_Problem.v`, nor `HALTTM_1_Problem.v`. The preferred name would be `HaltTM_1_to_Problem.v`.
-* **Opt-in notations:** Notations (also coercions, typeclasses, hints) should not be exposed at the top level of specification. A good practice (cf. Coq `List` containing `ListNotations`) is to encapsulate notations (also coercions, typeclasses, hints) in a `Module`.
+* **Opt-in notations:** Notations (also coercions, typeclasses, hints) should not be exposed at the top level of specification. A good practice (cf. Coq `List` containing `ListNotations`) is to encapsulate notations (also coercions, typeclasses, hints) in a `Module`. Adding hints to `core` is discouraged in favor of specialized hint databases.
 
 # Other suggestions
 * **Fast Interfaces:** Whenever using `Section` for code structure, also use `Set Default Proof Using "Type".` to ensure fast interface file ([`vos`](https://coq.inria.fr/refman/practical-tools/coq-commands.html#compiled-interfaces-produced-using-vos)) compilation. Avoid too many `Let` definitions in a `Section` for compact interfaces.
